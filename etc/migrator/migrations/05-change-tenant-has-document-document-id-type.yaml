@@ -1,0 +1,14 @@
+databaseChangeLog:
+- changeSet:
+    id: 1
+    author: Alina Izvozchikova
+    changes:
+    - modifyDataType:
+        tableName: tenant_has_document
+        columnName: document_id
+        newDataType: VARCHAR(150)
+    rollback:
+    - modifyDataType:
+        tableName: tenant_has_document
+        columnName: document_id
+        newDataType: INTEGER

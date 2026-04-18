@@ -1,0 +1,49 @@
+{{- if .Values.vault_settings.azure_key_vault }}
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: {{ .Values.csi.csi_default_name }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "3"
+spec:
+  provider: azure
+  secretObjects:
+  - data:
+    - key: unifier-db-password
+      objectName: unifier-db-password
+    - key: unifier-db-user
+      objectName: unifier-db-user
+    - key: db-host
+      objectName: db-host
+    - key: unifier-db
+      objectName: unifier-db
+    secretName: {{ .Values.secrets.deps_unifier_migrator.secretName }}
+    type: Opaque
+  parameters:
+    keyvaultName: {{ .Values.azure_kv_settings.keyvaultName }}  #"keyvaultnavigationdev" 
+    tenantId: {{ .Values.azure_kv_settings.tenantId }}  #"89e0c010-ceec-4316-ab09-86c23a5820e5"  
+    vaultKubernetesMountPath: {{ .Values.csi.vaultKubernetesMountPath }}
+    usePodIdentity: "false"
+    useVMManagedIdentity: "true" # Set to true for using managed identity
+    userAssignedIdentityID: {{ .Values.azure_kv_settings.userAssignedIdentityID }}  
+    resourceGroup:  {{ .Values.azure_kv_settings.resourceGroup }} #"navigation-infra" 
+    subscriptionId: {{ .Values.azure_kv_settings.subscriptionId }} #"d4331e6b-398f-449b-8513-9e94eb8397ab"  
+    objects: |
+      array:
+        - |
+          objectName: "db-host"
+          objectType: secret
+
+        - |
+          objectName: "unifier-db"
+          objectType: secret
+
+        - |
+          objectName: "unifier-db-password"
+          objectType: secret
+          
+        - |
+          objectName: "unifier-db-user"
+          objectType: secret
+{{- end }}

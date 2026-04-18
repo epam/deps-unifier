@@ -1,0 +1,27 @@
+unifier:
+  image:
+    path: "/deps-platform/deps-unifier"
+  resources: {}
+
+unifier_settings:
+  ENV: other
+
+  EXTERNAL_URL: "https://other-host"
+
+  LOG_LEVEL: "INFO"
+
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+unifier_consumer:
+  image:
+    path: "/deps-platform/deps-unifier"
+
+migrator:
+  image:
+    path: "/deps-platform/deps-unifier-migrator"
+
+migration_settings:
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+helm:
+  enabled: false

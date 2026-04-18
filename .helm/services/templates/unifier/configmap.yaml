@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: unifier-configmap
+  labels:
+    {{- include "deps-unifier.labels" . | nindent 4 }}
+data:
+    ENV: {{ .Values.unifier_settings.ENV }}
+
+    AUTH_VERIFY_SSL: '{{ .Values.unifier_settings.AUTH_VERIFY_SSL }}'
+
+    LOG_LEVEL: '{{ .Values.unifier_settings.LOG_LEVEL }}'
+    DOCUMENTATION_ENABLED: '{{ .Values.unifier_settings.DOCUMENTATION_ENABLED }}'
+    CONTAINER_DOCUMENT_EXTENSIONS: '{{ .Values.unifier_settings.CONTAINER_DOCUMENT_EXTENSIONS }}'
+
+    KAFKA_GROUP_ID: '{{ .Values.unifier_settings.KAFKA_GROUP_ID }}'
+    KAFKA_AUTO_OFFSET_RESET: '{{ .Values.unifier_settings.KAFKA_AUTO_OFFSET_RESET }}'
+
+    DATABASE_PORT: '{{ .Values.unifier_settings.DATABASE_PORT }}'
+    DATABASE_DIALECT: '{{ .Values.unifier_settings.DATABASE_DIALECT }}'
+    DATABASE_DRIVER: '{{ .Values.unifier_settings.DATABASE_DRIVER }}'
+    DATABASE_REQUIRE_SECURE_TRANSPORT: '{{ .Values.unifier_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}'
+    {{ if .Values.unifier_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}
+    DATABASE_SSLKEY: {{ .Values.unifier_settings.DATABASE_SSLKEY_PATH }}
+    DATABASE_SSLCERT: {{ .Values.unifier_settings.DATABASE_SSLCERT_PATH }}
+    DATABASE_SSLROOTCERT: {{ .Values.unifier_settings.DATABASE_SSLROOTCERT_PATH }}
+    {{ end }}
+
+
+    FILE_STORAGE_URL: {{ .Values.unifier_settings.FILE_STORAGE_URL }}
+
+    OBJECT_STORAGE_TYPE: '{{ .Values.unifier_settings.OBJECT_STORAGE_TYPE }}'
+    OBJECT_STORAGE_MODE: '{{ .Values.unifier_settings.OBJECT_STORAGE_MODE }}'
+
+    S3_ENDPOINT_URL: '{{ .Values.unifier_settings.S3_ENDPOINT_URL }}'
+    S3_BUCKET_NAME: '{{ .Values.unifier_settings.S3_BUCKET_NAME }}'
+
+    GCP_BLOB_STORAGE_BUCKET_NAME: '{{ .Values.unifier_settings.GCP_BLOB_STORAGE_BUCKET_NAME }}'
+
+    {{ if .Values.unifier_settings.RABBITMQ_TLS_ENABLED }}
+    RABBITMQ_TLS_HOST: '{{ .Values.unifier_settings.RABBITMQ_TLS_HOST }}'
+    RABBITMQ_TLS_PORT: '{{ .Values.unifier_settings.RABBITMQ_TLS_PORT }}'
+    RABBITMQ_TLS_USER: '{{ .Values.unifier_settings.RABBITMQ_TLS_USER }}'
+    RABBITMQ_TLS_VHOST: '{{ .Values.unifier_settings.RABBITMQ_TLS_VHOST }}'
+    RABBITMQ_TLS_SUBJECT: '{{ .Values.unifier_settings.RABBITMQ_TLS_SUBJECT }}'
+    RABBITMQ_TLS_CA_CERT: '{{ .Values.unifier_settings.RABBITMQ_TLS_CA_CERT }}'
+    RABBITMQ_TLS_CLIENT_CERT: '{{ .Values.unifier_settings.RABBITMQ_TLS_CLIENT_CERT }}'
+    RABBITMQ_TLS_CLIENT_KEY: '{{ .Values.unifier_settings.RABBITMQ_TLS_CLIENT_KEY }}'
+    {{ end }}
+
+    {{ if .Values.unifier_settings.KAFKA_SECURITY_ENABLED }}
+    KAFKA_SASL_MECHANISM: '{{ .Values.unifier_settings.KAFKA_SASL_MECHANISM }}'
+    KAFKA_SECURITY_PROTOCOL: '{{ .Values.unifier_settings.KAFKA_SECURITY_PROTOCOL }}'
+    {{ end }}
+    {{ if .Values.unifier_settings.message_broker_asb_without_manage_permission }}
+    ASB_SUBSCRIPTION_STRATEGY: '{{ .Values.unifier_settings.ASB_SUBSCRIPTION_STRATEGY }}'
+    {{ end }}
+    ASB_TOPIC_NAME: '{{ .Values.unifier_settings.ASB_TOPIC_NAME }}'
+
+    # Telemetry
+    INSTRUMENTATION_ENABLED: '{{ .Values.unifier_settings.INSTRUMENTATION_ENABLED }}'
+    SERVICE_NAME: '{{ .Values.unifier_settings.SERVICE_NAME }}'
+    EXPORTER_TYPE: '{{ .Values.unifier_settings.EXPORTER_TYPE }}'

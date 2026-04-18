@@ -1,0 +1,82 @@
+{{- if .Values.vault_settings.azure_key_vault }}
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: {{ .Values.csi.csi_default_name }}
+spec:
+  provider: azure
+  secretObjects:
+  - data:
+    - key: app-secret-key
+      objectName: app-secret-key
+    - key: db-host
+      objectName: db-host
+    - key: unifier-db-user
+      objectName: unifier-db-user
+    - key: unifier-db-password
+      objectName: unifier-db-password
+    - key: unifier-db
+      objectName: unifier-db
+    - key: auth-enabled
+      objectName: auth-enabled
+    - key: keycloak-certs-endpoint
+      objectName: keycloak-certs-endpoint
+    - key: message-broker-driver
+      objectName: message-broker-driver
+    - key: message-broker-connection-string
+      objectName: message-broker-connection-string
+    - key: access-mode
+      objectName: access-mode
+    secretName: {{ .Values.secrets.deps_unifier.secretName }}
+    type: Opaque
+  parameters:
+    keyvaultName: {{ .Values.azure_kv_settings.keyvaultName }}
+    tenantId: {{ .Values.azure_kv_settings.tenantId }}
+    vaultKubernetesMountPath: {{ .Values.csi.vaultKubernetesMountPath }}
+    usePodIdentity: "false"
+    useVMManagedIdentity: "true"
+    userAssignedIdentityID: {{ .Values.azure_kv_settings.userAssignedIdentityID }}
+    resourceGroup: {{ .Values.azure_kv_settings.resourceGroup }}
+    subscriptionId: {{ .Values.azure_kv_settings.subscriptionId }}
+    objects: |
+      array:
+        - |
+          objectName: "app-secret-key"
+          objectType: secret
+
+        - |
+          objectName: "db-host"
+          objectType: secret
+
+        - |
+          objectName: "unifier-db-user"
+          objectType: secret
+
+        - |
+          objectName: "unifier-db-password"
+          objectType: secret
+
+        - |
+          objectName: "unifier-db"
+          objectType: secret
+
+        - |
+          objectName: "auth-enabled"
+          objectType: secret
+
+        - |
+          objectName: "access-mode"
+          objectType: secret
+
+        - |
+          objectName: "keycloak-certs-endpoint"
+          objectType: secret
+
+        - |
+          objectName: "message-broker-driver"
+          objectType: secret
+
+        - |
+          objectName: "message-broker-connection-string"
+          objectType: secret
+{{- end }}

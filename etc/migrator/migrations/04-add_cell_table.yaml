@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: Valentin Vorobyev
+      changes:
+        - createTable:
+            tableName: table_cells
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: cell_pkey
+                  name: table_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: cell_pkey
+                  name: row
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: cell_pkey
+                  name: column
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: true
+                  name: value
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: true
+                  name: confidence
+                  type: DOUBLE PRECISION
+              - column:
+                  constraints:
+                    nullable: false
+                  name: row_span
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: column_span
+                  type: INTEGER
+      rollback:
+        - dropTable:
+            tableName: tenant_has_document

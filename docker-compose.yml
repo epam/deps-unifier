@@ -1,0 +1,16 @@
+version: "3.4"
+
+services:
+  api:
+    image: "unifier-dev"
+    container_name: "deps-unifier"
+    command: python -m deps_unifier serve
+
+  consumer:
+    image: "unifier-dev"
+    container_name: "deps-unifier-consumer"
+    command: python -m deps_unifier dispatch
+
+  migrator:
+    image: "unifier-migrator"
+    container_name: deps-unifier-migrator

@@ -1,0 +1,46 @@
+unifier:
+  image:
+    path: "/deps-platform/deps-unifier"
+  resources: {}
+#    limits:
+#      cpu:
+#      memory:
+#    requests:
+#      cpu:
+#      memory:
+
+
+unifier_settings:
+  ENV: ins
+
+  EXTERNAL_URL: "https://ins-host"
+
+  LOG_LEVEL: "INFO"
+
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+  OBJECT_STORAGE_TYPE: aws
+  S3_BUCKET_NAME: bucket_name
+  S3_ENDPOINT_URL: https://s3.us-east-1.amazonaws.com
+
+unifier_consumer:
+  image:
+    path: "/deps-platform/deps-unifier"
+
+migrator:
+  image:
+    path: "/deps-platform/deps-unifier-migrator"
+
+migration_settings:
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+helm:
+  enabled: false
+
+csi:
+  vault_namespace: 'k8s-ins'
+  roleName: 'k8s-ins'
+  vaultKubernetesMountPath: 'kubernetes-ins'
+
+service_account:
+  serviceAccountName: 'deps-insurance'

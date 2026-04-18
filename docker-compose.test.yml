@@ -1,0 +1,62 @@
+version: "3.4"
+
+services:
+  api:
+    env_file: ./etc/deps-unifier/env/.test.env
+    depends_on:
+      - test-database
+      - test-rabbitmq
+    volumes:
+      - test-cache:/tmp/test_cache
+      - ./src/deps_unifier:/app/deps_unifier
+      - ./src/tests:/app/tests
+      - ./src/poetry.lock:/app/poetry.lock
+      - ./src/pyproject.toml:/app/pyproject.toml
+      - ./src/setup.cfg:/app/setup.cfg
+      - ./vendors:/vendors
+
+  migrator:
+    env_file: ./etc/migrator/env/.test.env
+    volumes:
+      - ./etc/migrator/migrations:/app/migrations
+    depends_on:
+      - test-database
+
+  test-database:
+    image: "${REPOSITORY_URL}/base/postgresql-bitnami:17.5.0-debian-12-r2"
+    environment:
+      - POSTGRES_HOST=test-database
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=test_deps
+      - POSTGRES_USER=deps-postgres
+      - POSTGRES_PASSWORD=deps-postgres-password
+      - POSTGRES_MAX_CONNECTIONS=80
+
+
+  test-rabbitmq:
+    image: "${REPOSITORY_URL}/base/rabbitmq:3.7.8-management-alpine"
+    environment:
+      - RABBITMQ_HOST=test-rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_DEFAULT_VHOST=test_deps
+      - RABBITMQ_DEFAULT_USER=deps-rabbitmq
+      - RABBITMQ_DEFAULT_PASS=deps-rabbitmq-password
+      - RABBITMQ_VHOST=test_deps
+      - RABBITMQ_USER=deps-rabbitmq
+      - RABBITMQ_PASS=deps-rabbitmq-password
+    volumes:
+      - test-rabbitmq:/var/lib/rabbitmq
+
+  test-redis:
+    image: "${REPOSITORY_URL}/base/redis:5.0.1-alpine"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=1
+    volumes:
+      - test-redis:/data
+
+volumes:
+  test-rabbitmq:
+  test-redis:
+  test-cache:

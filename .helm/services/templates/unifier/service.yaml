@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: unifier
+  labels:
+    {{- include "deps-unifier.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.unifier.service.type }}
+  ports:
+    - port: {{ .Values.unifier.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "deps-unifier.selectorLabels" . | nindent 4 }}

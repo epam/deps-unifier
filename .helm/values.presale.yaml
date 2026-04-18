@@ -1,0 +1,38 @@
+unifier:
+  image:
+    path: "/deps-presale-x01/deps-unifier"
+    pullPolicy: Always
+  resources: {}
+
+unifier_settings:
+  ENV: presale
+
+  EXTERNAL_URL: "https://presale-host"
+
+  LOG_LEVEL: "INFO"
+
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+unifier_consumer:
+  image:
+    path: "/deps-presale-x01/deps-unifier"
+    pullPolicy: Always
+
+migrator:
+  image:
+    path: "/deps-presale-x01/deps-unifier-migrator"
+    pullPolicy: Always
+
+migration_settings:
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+helm:
+  enabled: false
+
+csi:
+  vault_namespace: 'k8s-presale'
+  roleName: 'k8s-presale'
+  vaultKubernetesMountPath: 'kubernetes-presale'
+
+service_account:
+  serviceAccountName: 'deps-presale'

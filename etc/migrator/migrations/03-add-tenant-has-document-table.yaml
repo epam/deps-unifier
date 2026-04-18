@@ -1,0 +1,44 @@
+---
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: Raman Salauyou
+      changes:
+        - createTable:
+            tableName: tenant_has_document
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: tenant_id
+                  type: VARCHAR(150)
+              - column:
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: unique_document_id
+                  name: document_id
+                  type: INTEGER
+      rollback:
+        - dropTable:
+            tableName: tenant_has_document
+
+  - changeSet:
+      id: 2
+      author: Raman Salauyou
+      changes:
+        - createIndex:
+            clustered: true
+            columns:
+              - column:
+                  name: tenant_id
+              - column:
+                  name: document_id
+            indexName: tenant_id_document_id_index
+            tableName: tenant_has_document
+            unique: true
+      rollback:
+        - dropIndex:
+            indexName: tenant_id_document_id_index
+            tableName: tenant_has_document
+...

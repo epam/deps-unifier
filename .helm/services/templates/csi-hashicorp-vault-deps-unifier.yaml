@@ -1,0 +1,80 @@
+{{- if .Values.vault_settings.hashicorp_vault }}
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: {{ .Values.csi.csi_default_name }}
+spec:
+  provider: vault
+  secretObjects:
+  - data:
+    - key: app-secret-key
+      objectName: app-secret-key
+    - key: database-host
+      objectName: database-host
+    - key: user
+      objectName: user
+    - key: password
+      objectName: password
+    - key: database-db
+      objectName: database-db
+    - key: auth-enabled
+      objectName: auth-enabled
+    - key: keycloak-certs-endpoint
+      objectName: keycloak-certs-endpoint
+    - key: message-broker-driver
+      objectName: message-broker-driver
+    - key: message-broker-connection-string
+      objectName: message-broker-connection-string
+    - key: access-mode
+      objectName: access-mode
+    secretName: {{ .Values.secrets.deps_unifier.secretName }}
+    type: Opaque
+  parameters:
+    roleName: "{{ .Values.csi.roleName }}"
+    vaultAddress: "https://vault_host"
+    vaultNamespace: "vault_namespace"
+    vaultSkipTLSVerify: "true"
+    #vaultCACertPath: ""
+    vaultKubernetesMountPath: {{ .Values.csi.vaultKubernetesMountPath }}
+    objects: |
+      - objectName: "app-secret-key"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/deps-unifier"
+        secretKey: "app-secret-key"
+
+      - objectName: "database-host"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/common-secret"
+        secretKey: "database-host"
+
+      - objectName: "user"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/deps-unifier"
+        secretKey: "user"
+
+      - objectName: "password"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/deps-unifier"
+        secretKey: "password"
+
+      - objectName: "database-db"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/deps-unifier"
+        secretKey: "database-db"
+
+      - objectName: "auth-enabled"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/common-secret"
+        secretKey: "auth-enabled"
+
+      - objectName: "access-mode"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/common-secret"
+        secretKey: "access-mode"
+
+      - objectName: "keycloak-certs-endpoint"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/common-secret"
+        secretKey: "keycloak-certs-endpoint"
+
+      - objectName: "message-broker-driver"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/common-secret"
+        secretKey: "message-broker-driver"
+
+      - objectName: "message-broker-connection-string"
+        secretPath: "{{ .Values.csi.vault_namespace }}/data/common-secret"
+        secretKey: "message-broker-connection-string"
+
+{{- end }}
